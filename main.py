@@ -65,6 +65,15 @@ FLATTEN_STEP = 282
 LAST_ENTRY_STEP = 256
 QUAL_STEP = 232
 COOLDOWN = 16
+QUAL_STOP = 0.025
+QUAL_TRAIL_ACT = 0.015
+QUAL_TRAIL_MULT = 0.97
+TRIM_WEIGHT = 40
+TRIM_SIZE = 20
+ADDON_MIN_GAIN = -0.02
+ADDON_MAX_WEIGHT = 70
+ADDON_SIZE = 20
+QUAL_SIZE = 20
 
 HOLD = {"action": "hold"}
 
@@ -194,7 +203,7 @@ class Bot:
                 if gain <= -DIP_STOP or gain >= DIP_TP or pos["bars"] >= DIP_MAXBARS:
                     ex = True
             elif kind == "qual":
-                if gain <= -0.025 or (gain >= 0.015 and cl < pos["peak"] * 0.97):
+                if gain <= -QUAL_STOP or (gain >= QUAL_TRAIL_ACT and cl < pos["peak"] * QUAL_TRAIL_MULT):
                     ex = True
             else:
                 if gain <= -STOP:
